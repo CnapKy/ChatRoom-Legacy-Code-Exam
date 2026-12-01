@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using ChatRoom.Services.Contracts;
 using ChatRoom.WebApp.Claims;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChatRoom.WebApp.Controllers
@@ -24,8 +25,21 @@ namespace ChatRoom.WebApp.Controllers
             return View(await homeService.GetUserRoomsAsync(User.Id()));
         }
 
-        public IActionResult Error401() => View();
+        [Route("Home/Error{statusCode:int}")]
+        public IActionResult Error([FromRoute] int statusCode)
+        {
+            if (statusCode is < 400 or > 599)
+            {
+                return NotFound();
+            }
 
-        public IActionResult Error404() => View();
+            Response.StatusCode = statusCode;
+            return statusCode switch
+            {
+                StatusCodes.Status401Unauthorized => View("Error401"),
+                StatusCodes.Status404NotFound => View("Error404"),
+                _ => new EmptyResult()
+            };
+        }
     }
 }

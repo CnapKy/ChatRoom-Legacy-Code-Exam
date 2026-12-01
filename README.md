@@ -22,6 +22,7 @@ from the repository directory.
 ```text
 git clone https://github.com/CnapKy/ChatRoom-Legacy-Code-Exam.git
 cd ChatRoom-Legacy-Code-Exam
+dotnet --version
 dotnet restore ChatRoom.sln
 dotnet build ChatRoom.sln
 dotnet test ChatRoom.sln
@@ -65,10 +66,12 @@ Open the URL printed by the application. The supplied launch profile uses
   NUnit3TestAdapter 6.3.1, NUnit.Analyzers 4.15.0, and coverlet.collector 10.1.1.
 - Moved room, home, message, and membership queries and writes into async
   services registered with dependency injection. Controllers handle validation
-  and HTTP responses.
+  and HTTP responses. The room details query loads messages and members
+  separately to avoid multiplying rows.
 - Added owner-only membership forms. The Add list shows users outside the
   selected room. The Remove list shows removable members and keeps the owner
   in the room. Successful changes redirect to the updated room details.
+  Production error pages preserve the HTTP status of rejected requests.
 - Completed the service tests with a separate seeded in-memory database for
   each test. The tests cover room operations, messaging, membership lists,
   successful changes, and rejected requests.

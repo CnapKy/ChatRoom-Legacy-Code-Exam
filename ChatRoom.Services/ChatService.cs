@@ -20,6 +20,7 @@ namespace ChatRoom.Services
         public async Task<(RoomResult Result, ChatRoomViewModel? Room)> GetChatDetailsAsync(int roomId, string userId)
         {
             var room = await dbContext.ChatRooms
+                .AsSplitQuery()
                 .Where(room => room.Id == roomId && room.Members.Any(member => member.ChatUserId == userId))
                 .Select(room => new ChatRoomViewModel
                 {

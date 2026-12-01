@@ -46,7 +46,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    app.UseStatusCodePagesWithRedirects("/Home/Error{0}");
+    app.UseStatusCodePagesWithReExecute("/Home/Error{0}");
     app.UseHsts();
 }
 
