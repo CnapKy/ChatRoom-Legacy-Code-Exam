@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 using ChatRoom.Data;
 
@@ -8,6 +8,8 @@ namespace ChatRoom.WebApp.Models.ChatRoom
 
     public class ChatRoomFormModel
     {
+        public int Id { get; set; }
+
         [Required]
         [StringLength(MaxRoomName, MinimumLength = MinRoomName,
             ErrorMessage = "Room name should be at least {2} characters long.")]

@@ -1,8 +1,8 @@
-﻿using System;
+using System.Linq;
 using System.Threading.Tasks;
-
 using ChatRoom.Data;
 using ChatRoom.Services.Contracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace ChatRoom.Services
 {
@@ -12,7 +12,34 @@ namespace ChatRoom.Services
 
         public MessageService(ApplicationDbContext context)
         {
-            this.dbContext = context;
+            dbContext = context;
+        }
+
+        public async Task<RoomResult> CreateMessageAsync(int roomId, string ownerId, string content)
+        {
+            var isMember = await dbContext.ChatRooms
+                .Where(room => room.Id == roomId)
+                .Select(room => (bool?)room.Members.Any(member => member.ChatUserId == ownerId))
+                .SingleOrDefaultAsync();
+
+            if (isMember == null)
+            {
+                return RoomResult.RoomNotFound;
+            }
+
+            if (!isMember.Value)
+            {
+                return RoomResult.Unauthorized;
+            }
+
+            dbContext.Messages.Add(new Message
+            {
+                Content = content,
+                ChatRoomId = roomId,
+                OwnerId = ownerId
+            });
+            await dbContext.SaveChangesAsync();
+            return RoomResult.Success;
         }
     }
 }
